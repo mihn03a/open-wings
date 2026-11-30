@@ -42,7 +42,7 @@ Dacă schimbi ceva în joc, refă arhiva cu `python itch/fa-arhiva.py` (din fold
 
 ## Foarte important: cheia Cesium
 
-`config.js` conține cheia ta Cesium ion, deci oricine o poate vedea în codul jocului. Înainte de publicare:
+Arhiva folosește cheia publică din `config.public.js` (nu cheia ta privată din `config.js`). Verifică în contul Cesium că acea cheie, „Open Wings public”, are la Allowed URLs:
 
 1. Intră pe https://ion.cesium.com → **Access Tokens** → cheia ta.
 2. La **Allowed URLs**, adaugă:

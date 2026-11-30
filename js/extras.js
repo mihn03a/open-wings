@@ -1,4 +1,4 @@
-/* Aripi Libere: România — extensii.
+/* Open Wings: România — extensii.
  * Vremea și ora zilei, luminile aeroporturilor (balizaj, rampă de apropiere, PAPI) și ale avionului,
  * ILS, pilot automat, combustibil, turbulență și ascendență de pantă la munte,
  * misiuni, remorcaj de planor cu Wilga, panouri de bord în cabină și HUD-ul avioanelor de vânătoare.

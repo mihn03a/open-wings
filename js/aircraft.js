@@ -1,4 +1,4 @@
-/* Aripi Libere: România — flota.
+/* Open Wings: România — flota.
  * Fiecare avion are: date reale aproximative (masă, suprafață, anvergură, motoare, viteze),
  * coeficienți aerodinamici, legea de comandă (directă / fly-by-wire), trenul, flapsurile,
  * profilul de sunet și forma modelului 3D (construit din bucăți simple).

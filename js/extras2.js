@@ -1,4 +1,4 @@
-/* Aripi Libere: România — extensii, partea a doua.
+/* Open Wings: România — extensii, partea a doua.
  * Trafic aerian, controlul traficului aerian (ATC) cu voce, carieră și carnet de zbor,
  * reluarea zborului, harta mare a României, anotimpuri (zăpadă, gheață, temperatură) și configurarea joystick-ului.
  * Se leagă de joc prin aceleași funcții HX ca js/extras.js (le înlănțuie, nu le înlocuiește).

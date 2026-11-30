@@ -1,4 +1,4 @@
-/* Aripi Libere: România — simulator de zbor pe CesiumJS.
+/* Open Wings: România — simulator de zbor pe CesiumJS.
  *
  * Fizica: corp rigid cu 6 grade de libertate, cu datele avionului ales din js/aircraft.js:
  * portanță/rezistență (cu efect de sol și compresibilitate), momente și amortizări, comenzi directe

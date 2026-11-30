@@ -4,7 +4,7 @@
 
 | Fișier | La ce folosește |
 |---|---|
-| `aripi-libere-romania-web.zip` | Jocul. Se încarcă pe itch.io ca „HTML”. |
+| `open-wings-web.zip` | Jocul. Se încarcă pe itch.io ca „HTML”. |
 | `cover-630x500.png` | Coperta (Cover image). |
 | `banner-960x540.png` | Imagine mare, opțională, pentru partea de sus a paginii. |
 | `screenshots/*.jpg` | Capturi din joc (1600×900). |
@@ -16,14 +16,14 @@ Dacă schimbi ceva în joc, refă arhiva cu `python itch/fa-arhiva.py` (din fold
 1. **Fă-ți contul.** itch.io cere vârsta minimă din condițiile lor. Dacă nu o ai, contul îl face un părinte.
 2. **Creează pagina.** Dashboard → **Create new project**.
 3. **Completează câmpurile:**
-   - **Title:** Aripi Libere: România
-   - **Project URL:** de exemplu `aripi-libere-romania`
+   - **Title:** Open Wings: Romania
+   - **Project URL:** de exemplu `open-wings`
    - **Short description:** textul scurt de mai jos
    - **Classification:** Games
    - **Kind of project:** **HTML**
    - **Release status:** Released (sau In development)
    - **Pricing:** No payments (gratuit; vezi mai jos de ce)
-4. **Uploads:** încarcă `aripi-libere-romania-web.zip` și bifează **This file will be played in the browser**.
+4. **Uploads:** încarcă `open-wings-web.zip` și bifează **This file will be played in the browser**.
 5. **Embed options:**
    - Viewport dimensions: **1280 × 720**
    - bifează **Click to launch in fullscreen** sau **Fullscreen button**
@@ -66,7 +66,7 @@ Harta fără cheie și harta mare folosesc imagini Esri. Atribuirea „© Esri�
 
 ## Description (textul lung, de copiat pe pagină)
 
-**Aripi Libere: România** ("Free Wings: Romania") is a free browser flight simulator set over the real Romania, using real satellite imagery and real terrain, from the Danube Delta to the Carpathians.
+**Open Wings: Romania** is a free browser flight simulator set over the real Romania, using real satellite imagery and real terrain, from the Danube Delta to the Carpathians.
 
 **What's inside**
 - **42 Romanian airports and airfields**, from Bucharest Otopeni to small grass strips like Ghimbav and Măgura.

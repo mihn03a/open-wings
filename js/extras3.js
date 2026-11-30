@@ -1,4 +1,4 @@
-/* Aripi Libere: România — extensii, partea a treia.
+/* Open Wings: România — extensii, partea a treia.
  * 1. Ecran de încărcare și setarea de grafică (Mică / Medie / Mare).
  * 2. Meniul de pauză (Esc): schimbi ora, vremea, anotimpul, vântul și grafica din zbor.
  * 3. Sunete de cabină: clicuri la tren și flaps, motorașul trenului, gong de cabină,

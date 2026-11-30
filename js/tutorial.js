@@ -1,4 +1,4 @@
-/* Aripi Libere: România — lecții de pilotaj, instrucțiuni înainte de zbor și „Zbor rapid”.
+/* Open Wings: România — lecții de pilotaj, instrucțiuni înainte de zbor și „Zbor rapid”.
  * Lecțiile au pași cu instrucțiuni; fiecare pas așteaptă până faci ce scrie (jocul verifică singur).
  * Înainte de un zbor cu un avion nou apare o fișă cu ce ai de făcut, comenzile avionului și vitezele lui.
  */

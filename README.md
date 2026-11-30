@@ -1,8 +1,8 @@
-# Aripi Libere: România
+# Open Wings: Romania
 
-![Aripi Libere: România](itch/banner-960x540.png)
+![Open Wings: Romania](itch/banner-960x540.png)
 
-**A free browser flight simulator over the real Romania**, built with [CesiumJS](https://cesium.com/platform/cesiumjs/):
+**Open Wings** is a free browser flight simulator over the real Romania, built with [CesiumJS](https://cesium.com/platform/cesiumjs/):
 - 42 Romanian airports and airfields;
 - 20 aircraft: gliders, light aircraft, airliners and military jets;
 - realistic flight physics;
@@ -14,7 +14,7 @@
 
 **3D terrain:** get a free Cesium ion token at https://ion.cesium.com, then either paste it in the game menu (Settings → 3D terrain) or copy `config.example.js` to `config.js` and put the token there. Without a token, Romania is flat.
 
-The rest of this file is in Romanian.
+The rest of this file is in Romanian (in Romanian the game used to be called *Aripi Libere*).
 
 ---
 

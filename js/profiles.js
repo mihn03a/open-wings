@@ -1,4 +1,4 @@
-/* Aripi Libere: România — piloți (conturi locale) și copii de siguranță.
+/* Open Wings: România — piloți (conturi locale) și copii de siguranță.
  * Fiecare pilot are cariera, carnetul de zbor, recordurile și ultimele alegeri din meniu ale lui.
  * Datele pilotului activ stau în cheile obișnuite ale jocului (geo-ro-career etc.);
  * când schimbi pilotul, ale celui vechi se pun deoparte și ale celui nou se aduc în locul lor, apoi pagina se reîncarcă.
@@ -78,14 +78,14 @@ function ago(t) {
 // copia de siguranță: fișier JSON sau cod text
 function packOf(id) {
   const p = P.list.find(x => x.id === id);
-  return { app: 'aripi-libere-romania', v: 1, name: p.name, date: new Date().toISOString(), data: dataOf(id) };
+  return { app: 'open-wings', v: 1, name: p.name, date: new Date().toISOString(), data: dataOf(id) };
 }
 const toCode = o => 'AL1-' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function fromAny(txt) {
   txt = String(txt || '').trim();
   let o = null;
   try { o = txt.startsWith('AL1-') ? JSON.parse(decodeURIComponent(escape(atob(txt.slice(4).replace(/\s+/g, ''))))) : JSON.parse(txt); } catch (e) { return null; }
-  if (!o || o.app !== 'aripi-libere-romania' || !o.data || typeof o.data !== 'object') return null;
+  if (!o || !['open-wings', 'aripi-libere-romania'].includes(o.app) || !o.data || typeof o.data !== 'object') return null;
   const d = {}; KEYS.forEach(k => { const v = o.data[k]; if (typeof v === 'string') { try { JSON.parse(v); d[k] = v; } catch (e) {} } });
   return { name: o.name, data: d };
 }
@@ -93,7 +93,7 @@ function markBackup(id) { const p = P.list.find(x => x.id === id); if (p) { p.ba
 function exportFile(id) {
   const pk = packOf(id), blob = new Blob([JSON.stringify(pk, null, 1)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = `aripi-libere-${pk.name.replace(/[^\w\-]+/g, '_')}-${pk.date.slice(0, 10)}.json`;
+  a.download = `open-wings-${pk.name.replace(/[^\w\-]+/g, '_')}-${pk.date.slice(0, 10)}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   markBackup(id); render();
 }
@@ -214,7 +214,7 @@ $('pFile').addEventListener('change', e => {
   if (!f) return;
   if (f.size > 2e6) { note('Fișierul e prea mare pentru o salvare a jocului.', false); return; }
   const r = new FileReader();
-  r.onload = () => { const pk = fromAny(r.result); if (!pk) { note('Fișierul nu e o salvare a jocului Aripi Libere.', false); return; } importPack(pk); };
+  r.onload = () => { const pk = fromAny(r.result); if (!pk) { note('Fișierul nu e o salvare a jocului Open Wings.', false); return; } importPack(pk); };
   r.readAsText(f);
 });
 $('pCodeLoad').addEventListener('click', () => {

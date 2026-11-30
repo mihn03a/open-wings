@@ -1,4 +1,4 @@
-/* Aripi Libere: România — traduceri (română, engleză, germană, maghiară).
+/* Open Wings: România — traduceri (română, engleză, germană, maghiară).
  * Jocul e scris în română; acest fișier traduce automat textele afișate pe ecran în limba aleasă.
  * Fiecare rând din dicționar: [română, engleză, germană, maghiară].
  * Frazele lungi se traduc întregi; mesajele cu numere se traduc pe bucăți (de aceea apar și bucăți de frază).
@@ -296,7 +296,8 @@ const D = [
 [' aterizări · ', ' landings · ', ' Landungen · ', ' leszállás · '], [' misiuni', ' missions', ' Missionen', ' küldetés'], ['activ', 'active', 'aktiv', 'aktív'],
 ['Codul de salvare a fost copiat. Păstrează-l undeva (de exemplu, trimite-ți-l pe mail).', 'The save code was copied. Keep it somewhere (for example, email it to yourself).', 'Der Sicherungscode wurde kopiert. Bewahre ihn auf (z. B. schick ihn dir per Mail).', 'A mentési kód kimásolva. Tedd el valahova (például küldd el magadnak e-mailben).'],
 ['Codul e în căsuța de mai jos: copiază-l cu Ctrl+C.', 'The code is in the box below: copy it with Ctrl+C.', 'Der Code steht im Feld unten: kopiere ihn mit Strg+C.', 'A kód lent a mezőben van: másold ki Ctrl+C-vel.'], ['Scrie un nume pentru pilotul nou.', 'Type a name for the new pilot.', 'Gib einen Namen für den neuen Piloten ein.', 'Írj nevet az új pilótának.'],
-['Fișierul e prea mare pentru o salvare a jocului.', 'The file is too large to be a game save.', 'Die Datei ist zu groß für einen Spielstand.', 'A fájl túl nagy ahhoz, hogy játékmentés legyen.'], ['Fișierul nu e o salvare a jocului Aripi Libere.', 'The file is not an Aripi Libere save.', 'Die Datei ist kein Aripi-Libere-Spielstand.', 'A fájl nem Aripi Libere mentés.'],
+['Fișierul e prea mare pentru o salvare a jocului.', 'The file is too large to be a game save.', 'Die Datei ist zu groß für einen Spielstand.', 'A fájl túl nagy ahhoz, hogy játékmentés legyen.'], ['Fișierul nu e o salvare a jocului Open Wings.', 'The file is not an Open Wings save.', 'Die Datei ist kein Open-Wings-Spielstand.', 'A fájl nem Open Wings mentés.'],
+['România', 'Romania', 'Rumänien', 'Románia'],
 ['Codul nu e valid. Verifică să-l fi copiat întreg (începe cu AL1-).', 'The code is not valid. Check that you copied all of it (it starts with AL1-).', 'Der Code ist ungültig. Prüfe, ob du ihn vollständig kopiert hast (beginnt mit AL1-).', 'A kód érvénytelen. Ellenőrizd, hogy egészben másoltad-e (AL1- kezdetű).'],
 ['Pilotul „', 'The pilot "', 'Der Pilot „', 'A pilóta („'], ['” a fost încărcat.', '" was loaded.', '“ wurde geladen.', '”) betöltve.'], ['Fă o copie de siguranță a progresului', 'Make a backup of your progress', 'Sichere deinen Fortschritt', 'Készíts biztonsági mentést a haladásról'],
 // ---------- lecții, instrucțiuni înainte de zbor, zbor rapid ----------
@@ -408,6 +409,7 @@ function tNode(n) {
 function start() {
   if (!COL) return;
   document.documentElement.lang = lang;
+  document.title = 'Open Wings: ' + tr('România');
   tNode(document.body);
   new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') tNode(m.target); else m.addedNodes.forEach(tNode); } })
     .observe(document.body, { childList: true, subtree: true, characterData: true });

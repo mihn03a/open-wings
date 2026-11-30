@@ -1,5 +1,5 @@
 @echo off
-rem Porneste jocul Aripi Libere: Romania pe http://localhost:8080
+rem Porneste jocul Open Wings: Romania pe http://localhost:8080
 cd /d "%~dp0"
 set PY=python
 where python >nul 2>nul || set PY=py

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aripi Libere: România</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+<script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/';</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Widgets/widgets.css">
+<style>
+[hidden]{display:none!important}
+:root{
+  --glass: rgba(8,16,26,.66);
+  --glass-hi: rgba(18,32,48,.85);
+  --line: rgba(150,210,245,.22);
+  --ink: #e9f5ff;
+  --dim: #8eb0c6;
+  --acc: #56f0c0;
+  --warn: #ffb547;
+  --crit: #ff5d5d;
+  --ro-blue: #2b5fb8; --ro-yellow: #f5c518; --ro-red: #d6303a;
+  --font: "B612", "Segoe UI", system-ui, sans-serif;
+  --mono: "B612 Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b1622;color:var(--ink);font-family:var(--font);-webkit-user-select:none;user-select:none;touch-action:none}
+#cesium{position:fixed;inset:0}
+.cesium-viewer-bottom{left:8px!important;bottom:4px!important;opacity:.7}
+.hud{position:fixed;pointer-events:none;z-index:5}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#hdgWrap{top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:4px 6px}
+#hdg{display:block;width:320px;height:38px;max-width:calc(100vw - 40px)}
+#panel{bottom:calc(30px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;padding:10px 14px}
+#att{display:block;width:118px;height:118px;border-radius:50%}
+.tapes{display:grid;grid-template-columns:auto auto;gap:4px 14px;align-items:baseline}
+.tapes b{font-family:var(--mono);font-size:22px;font-weight:700;text-align:right;min-width:4.2ch;font-variant-numeric:tabular-nums}
+.tapes .u{font-size:10px;color:var(--dim);margin-left:4px}
+.sys{display:flex;flex-direction:column;gap:6px;min-width:130px}
+.thr{display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#b6ffe9)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:10px;letter-spacing:.08em;padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--dim)}
+.chip.on{color:#06261c;background:var(--acc);border-color:var(--acc)}
+.chip.amber{color:#2a1a00;background:var(--warn);border-color:var(--warn)}
+#navWrap{top:calc(10px + env(safe-area-inset-top,0px));left:max(12px, env(safe-area-inset-left,0px));padding:10px 12px;width:200px;font-size:12px;line-height:1.5}
+#navWrap .num{font-size:15px;color:var(--acc)}
+#navWrap .muted{color:var(--dim)}
+#topRight{top:calc(10px + env(safe-area-inset-top,0px));right:max(12px, env(safe-area-inset-right,0px));display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end;max-width:60vw}
+.btn{font-family:var(--font);font-size:12px;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.btn:hover{background:var(--glass-hi)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#warn{top:30%;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:26px;letter-spacing:.2em;color:var(--crit);text-shadow:0 0 14px rgba(255,80,80,.6);padding:6px 16px}
+#msg{top:42%;left:50%;transform:translate(-50%,-50%);text-align:center;padding:16px 22px;max-width:min(460px, calc(100vw - 40px))}
+#msg h2{margin:0 0 4px;font-size:22px;text-wrap:balance}
+#msg p{margin:0;color:var(--dim);font-size:13px}
+#help{bottom:calc(30px + env(safe-area-inset-bottom,0px));right:max(12px, env(safe-area-inset-right,0px));padding:10px 12px;font-size:11px;line-height:1.7;color:var(--dim)}
+#help kbd,.keys kbd{font-family:var(--mono);color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+.card{max-width:640px;width:100%;padding:24px 26px 22px;background:rgba(8,16,26,.9);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:14px}
+.card h1{margin:0;font-size:34px;letter-spacing:.02em;text-wrap:balance}
+.card h1 span{color:var(--acc)}
+
+#touch{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+.touchOn #touch{display:block}
+#stick{position:absolute;left:max(20px, env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:140px;height:140px;border-radius:50%;background:rgba(8,16,26,.4);border:1px solid var(--line);pointer-events:auto}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(86,240,192,.35);border:1px solid var(--acc)}
+#thrTouch{position:absolute;right:max(20px, env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:56px;height:170px;border-radius:12px;background:rgba(8,16,26,.4);border:1px solid var(--line);pointer-events:auto}
+#thrFill{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:0 0 12px 12px;background:rgba(86,240,192,.35)}
+#tBtns{position:absolute;right:calc(max(20px, env(safe-area-inset-right,0px)) + 66px);bottom:calc(30px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr;gap:6px;pointer-events:auto}
+#tBtns .btn{padding:10px 8px;min-width:58px}
+.touchOn #help{display:none}
+.touchOn #panel{bottom:auto;top:calc(56px + env(safe-area-inset-top,0px))}
+#ctl{left:max(12px, env(safe-area-inset-left,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:130px;height:100px;padding:0}
+#yokeDot{position:fixed;z-index:4;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--acc);pointer-events:none}
+.touchOn #ctl{display:none}
+#ap{top:calc(98px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:5px 8px;pointer-events:auto;font-size:11px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}
+#ap button{font-family:var(--mono);font-size:11px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:5px;padding:3px 7px;cursor:pointer}
+#ap button.on{background:var(--acc);color:#06261c;border-color:var(--acc)}
+#ap .apg{display:flex;align-items:center;gap:2px}
+#ap .apg span{display:flex;flex-direction:column;align-items:center;min-width:42px}
+#ap i{font-style:normal;font-size:9px;color:var(--dim);letter-spacing:.1em}
+#ap b{font-family:var(--mono);color:#4fd0ff}
+#apFma{font-family:var(--mono);color:#7dff7a;min-width:8ch}
+#cockpit{left:0;right:0;bottom:0;width:100%;height:36vh;z-index:4}
+#ovl{inset:0;width:100%;height:100%;z-index:3}
+.mis{color:#ffd23d}
+#atc{left:max(12px, env(safe-area-inset-left,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));width:min(380px, calc(100vw - 24px));padding:8px 10px;font-size:12px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+#atc .am b{color:#4fd0ff;margin-right:4px}
+#atc .am.old{opacity:.55}
+#atc .am.oth{color:var(--dim)}
+#rp{bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;pointer-events:auto;z-index:8;width:min(720px, calc(100vw - 24px))}
+#rp input{flex:1;min-width:80px;accent-color:var(--acc)}
+#rp .num{font-size:12px;min-width:4ch}
+#map2{position:fixed;inset:0;width:100%;height:100%;z-index:12;cursor:grab}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(5,10,18,.78);padding:16px}
+.modal .card{max-height:calc(100vh - 32px);overflow:auto}
+.modal h3{margin:6px 0 0;font-size:15px}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lgrid div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.lgrid b{font-family:var(--mono);font-size:18px;color:var(--acc)}
+.lic{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.lic li{padding:7px 9px;border:1px solid var(--line);border-radius:8px}
+.lic li.ok{border-color:var(--acc)}
+.muted{color:var(--dim)}
+table.joy{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+table.joy th{text-align:left;color:var(--dim);font-weight:400;padding:3px 4px;border-bottom:1px solid var(--line)}
+table.joy td{padding:3px 4px;border-bottom:1px solid rgba(150,210,245,.08)}
+table.joy select{padding:4px;font-size:12px}
+.jbar{position:relative;display:block;width:100px;height:8px;background:rgba(255,255,255,.1);border-radius:4px}
+.jbar i{position:absolute;top:0;bottom:0;background:var(--acc);border-radius:4px}
+.lnk{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* ---------- ecranul de start ---------- */
+#start{position:fixed;inset:0;z-index:20;overflow:auto;padding:max(20px, env(safe-area-inset-top,0px)) max(20px, env(safe-area-inset-right,0px)) max(20px, env(safe-area-inset-bottom,0px)) max(20px, env(safe-area-inset-left,0px));
+  background:linear-gradient(90deg, rgba(5,10,18,.86) 0%, rgba(5,10,18,.55) 38%, rgba(5,10,18,.25) 55%, rgba(5,10,18,.7) 100%), radial-gradient(90% 70% at 20% 0%, rgba(43,95,184,.35), transparent 70%)}
+body.inMenu .hud, body.inMenu #touch{visibility:hidden}
+.menu{min-height:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:32px;align-items:center}
+.hero{display:flex;flex-direction:column;gap:18px;max-width:520px}
+.heroTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.langPick{display:flex;align-items:center;gap:8px}
+.langPick select{width:auto;padding:6px 8px;font-size:13px}
+.flag{display:flex;height:4px;width:72px;border-radius:2px;overflow:hidden}
+.flag i{flex:1}.flag i:nth-child(1){background:var(--ro-blue)}.flag i:nth-child(2){background:var(--ro-yellow)}.flag i:nth-child(3){background:var(--ro-red)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;flex:none;fill:var(--acc);filter:drop-shadow(0 0 18px rgba(86,240,192,.45));transform:rotate(45deg)}
+.hero h1{margin:0;font-size:clamp(32px, 4.4vw, 52px);line-height:1.02;letter-spacing:.01em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--acc)}
+.sub{margin:0;color:#b9cfdd;font-size:15px;line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:rgba(8,16,26,.55);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.stats b{font-size:22px;color:var(--ink)}
+.stats span{font-size:11px;color:var(--dim)}
+.route{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(8,16,26,.62);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rtLine{display:flex;align-items:center;gap:10px}
+.rtLine b{font-size:26px;letter-spacing:.04em}
+.rtLine svg{width:56px;height:12px;fill:none;stroke:var(--acc);stroke-width:1.6}
+#rtAc{font-size:14px}
+#rtWx{font-size:12px}
+.heroBtns{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.heroBtns .btn{font-size:13px;padding:9px 14px}
+
+#start .card.panel{max-width:none;width:100%;padding:0;gap:0;background:rgba(8,16,26,.9);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);height:min(760px, calc(100vh - 40px));display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;border-bottom:1px solid var(--line);flex:none}
+.tabs button{flex:1;font-family:var(--font);font-size:14px;color:var(--dim);background:none;border:0;border-bottom:2px solid transparent;padding:10px 8px 12px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.pane{display:flex;flex-direction:column;gap:14px;padding:16px 18px 0;overflow:auto;flex:1;min-height:0}
+.pane::after{content:"";display:block;height:2px;flex:none}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec h3{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.field{display:flex;flex-direction:column;gap:5px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+select,input[type=text]{font-family:var(--font);font-size:14px;color:var(--ink);background:#0f1c2a;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0;width:100%;box-sizing:border-box}
+select:hover{border-color:rgba(150,210,245,.4)}
+select:focus-visible,input:focus-visible{outline:2px solid var(--acc)}
+#apInfo{font-size:12px;color:var(--dim);margin-top:-4px}
+#acInfo{font-size:12px;color:var(--dim);line-height:1.5;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#acInfo b{color:var(--ink)}
+#acInfo .num{color:var(--acc)}
+details.cond{border:1px solid var(--line);border-radius:10px;padding:0}
+details.cond summary{display:flex;align-items:center;gap:10px;padding:10px 12px;list-style:none;cursor:pointer}
+details.cond summary::-webkit-details-marker{display:none}
+details.cond summary::after{content:"▾";margin-left:auto;color:var(--dim);transition:transform .2s}
+details.cond[open] summary::after{transform:rotate(180deg)}
+details.cond .row3{padding:0 12px 12px}
+#condSum{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.starts{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 -18px;padding:12px 18px 16px;background:linear-gradient(transparent, rgba(8,16,26,.96) 22%);flex:none}
+.starts button{font-family:var(--font);text-align:left;color:var(--ink);background:rgba(86,240,192,.08);border:1px solid rgba(86,240,192,.35);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:background .15s, border-color .15s, transform .15s}
+.starts button:hover{border-color:var(--acc);background:rgba(86,240,192,.18);transform:translateY(-1px)}
+.starts button:first-child{background:var(--acc);border-color:var(--acc);color:#06261c}
+.starts button:first-child small{color:#0e4a37}
+.starts button:first-child:hover{background:#7ff5d1}
+.starts button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.starts b{font-size:15px}
+.starts small{color:var(--dim);font-size:11px;line-height:1.4}
+.misGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.misCard{font-family:var(--font);text-align:left;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.misCard:hover{border-color:rgba(86,240,192,.5)}
+.misCard.on{border-color:var(--acc);background:rgba(86,240,192,.1)}
+.misCard:focus-visible{outline:2px solid var(--acc)}
+.misCard b{font-size:13px;display:flex;align-items:center;gap:6px}
+.misCard small{color:var(--dim);font-size:11px}
+.misCard .done{color:var(--acc);font-size:11px}
+.misDetail{position:sticky;bottom:0;display:flex;flex-direction:column;gap:10px;margin:0 -18px;padding:12px 18px 16px;background:rgba(8,16,26,.97);border-top:1px solid var(--line)}
+#misInfo{font-size:12px;color:var(--dim);line-height:1.5}
+#bMis{font-family:var(--font);font-size:15px;font-weight:700;color:#06261c;background:var(--acc);border:0;border-radius:10px;padding:12px;cursor:pointer}
+#bMis:hover{background:#7ff5d1}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:12px;color:var(--dim)}
+details{font-size:12px;color:var(--dim)}
+details.sec:not(.cond){border-top:1px solid var(--line);padding-top:12px}
+details.sec:not(.cond):last-child{padding-bottom:16px}
+details summary{cursor:pointer;color:var(--ink)}
+details p{margin:8px 0;line-height:1.5}
+details a{color:var(--acc)}
+.tokRow{display:flex;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+.opt input{accent-color:var(--acc)}
+#terrState{font-size:12px}
+#terrState b{color:var(--acc)}
+@media (max-width:960px){
+  .menu{grid-template-columns:1fr;gap:18px;align-items:start}
+  .hero{max-width:none;gap:12px}
+  .route{display:none}
+  #start{background:linear-gradient(180deg, rgba(5,10,18,.5), rgba(5,10,18,.85) 40%)}
+  #start .card.panel{height:auto;overflow:visible}
+  .pane{overflow:visible}
+  .starts,.misDetail{position:static;margin:0;padding:4px 0 16px;background:none;border:0}
+}
+@media (max-width:560px){
+  .stats{gap:6px}
+  .stats div{padding:8px}
+  .stats b{font-size:18px}
+  .stats span{font-size:10px}
+  .sub{font-size:13px}
+  .starts small{display:none}
+  .row3{grid-template-columns:1fr 1fr}
+  .row2{grid-template-columns:1fr}
+  .starts{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+  .misGrid{grid-template-columns:1fr}
+  .keys{grid-template-columns:1fr}
+  .logo{width:40px;height:40px}
+}
+@media (max-width:1150px){ #help{display:none} #ctl{display:none} }
+@media (max-width:1050px){ #hdgWrap{top:calc(56px + env(safe-area-inset-top,0px))} #ap{top:calc(108px + env(safe-area-inset-top,0px))} }
+@media (max-width:720px){
+  #panel{bottom:auto;top:calc(106px + env(safe-area-inset-top,0px));gap:8px;padding:6px 8px}
+  #att{width:76px;height:76px}
+  .tapes b{font-size:15px}
+  .sys{min-width:90px}
+  #navWrap{top:auto;bottom:calc(210px + env(safe-area-inset-bottom,0px));width:150px;font-size:11px}
+  #help{display:none}
+  .lgrid{grid-template-columns:1fr 1fr}
+  .card h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div id="cesium"></div>
+
+<div class="hud glass" id="hdgWrap"><canvas id="hdg" width="640" height="76"></canvas></div>
+<div class="hud glass" id="navWrap"></div>
+<div class="hud" id="topRight">
+  <button class="btn" id="bCam" type="button">Cameră: urmărire</button>
+  <button class="btn" id="bYoke" type="button">Manșă: tastatură</button>
+  <button class="btn" id="bWarp" type="button">Timp ×1</button>
+  <button class="btn" id="bSnd" type="button">Sunet: pornit</button>
+  <button class="btn" id="bMap" type="button">Hartă</button>
+  <button class="btn" id="bReplay" type="button" hidden>Reluare</button>
+  <button class="btn" id="bMenu" type="button">Meniu</button>
+</div>
+
+<div class="hud glass" id="panel">
+  <canvas id="att" width="236" height="236"></canvas>
+  <div class="tapes">
+    <span class="lbl">Viteză (IAS)</span><span><b id="spd">0</b><span class="u" id="spdU">kt</span></span>
+    <span class="lbl">Altitudine</span><span><b id="alt">0</b><span class="u" id="altU">ft</span></span>
+    <span class="lbl">Variometru</span><span><b id="vs">0</b><span class="u" id="vsU">ft/min</span></span>
+  </div>
+  <div class="sys">
+    <div class="thr"><span class="lbl">Manetă</span><div class="bar"><i id="thrBar"></i></div><span class="num" id="thrTxt" style="font-size:11px;min-width:3ch;text-align:right">0%</span></div>
+    <div class="thr"><span class="lbl" id="rpmL">Turație</span><span class="num" id="rpm" style="font-size:14px">0</span><span class="lbl" id="rpmU">rpm</span><span class="lbl" style="margin-left:auto">G</span><span class="num" id="gload" style="font-size:14px">1.0</span></div>
+    <div class="chips">
+      <span class="chip" id="cFlap">FLAPS 0°</span>
+      <span class="chip" id="cGear" hidden>TREN</span>
+      <span class="chip" id="cSpd" hidden>SPOILERE</span>
+      <span class="chip" id="cTrim">TRIM 0</span>
+      <span class="chip" id="cBrk">FRÂNĂ</span>
+      <span class="chip amber" id="cRev" hidden>REVERS</span>
+    </div>
+    <div class="lbl" id="agl" style="letter-spacing:.08em"></div>
+  </div>
+</div>
+
+<div class="hud" id="warn" hidden>STALL</div>
+<div class="hud glass" id="msg" hidden><h2 id="msgT"></h2><p id="msgS"></p></div>
+
+<div class="hud glass" id="help">
+  <kbd>↑</kbd><kbd>↓</kbd> tangaj · <kbd>←</kbd><kbd>→</kbd> ruliu · <kbd>A</kbd><kbd>D</kbd> palonier<br>
+  <kbd>W</kbd><kbd>S</kbd> motor · <kbd>Q</kbd><kbd>E</kbd> trim · <kbd>F</kbd><kbd>V</kbd> flaps · <kbd>G</kbd> tren<br>
+  <kbd>X</kbd> spoilere · <kbd>Z</kbd> revers · <kbd>L</kbd> cablu · <kbd>Spațiu</kbd> frână · <kbd>B</kbd> parcare<br>
+  <kbd>Shift</kbd>+<kbd>A</kbd><kbd>D</kbd> volan / frână pe o parte · <kbd>Y</kbd> manșă mouse<br>
+  <kbd>C</kbd> cameră · <kbd>T</kbd> timp · <kbd>R</kbd> repornire · <kbd>P</kbd> pauză · <kbd>H</kbd> ascunde<br>
+  <kbd>M</kbd> hartă · <kbd>U</kbd> reluare · <kbd>I</kbd> dezghețare
+</div>
+<canvas class="hud glass" id="ctl" width="260" height="200"></canvas>
+<div id="yokeDot" hidden></div>
+
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tBtns">
+    <button class="btn" type="button" data-t="gear">Tren</button>
+    <button class="btn" type="button" data-t="flap">Flaps</button>
+    <button class="btn" type="button" data-t="brake">Frână</button>
+    <button class="btn" type="button" data-t="cam">Cameră</button>
+  </div>
+  <div id="thrTouch"><div id="thrFill"></div></div>
+</div>
+
+<div id="start">
+  <div class="menu">
+    <section class="hero">
+      <div class="heroTop">
+        <div class="flag"><i></i><i></i><i></i></div>
+        <label class="langPick"><span class="lbl">Limba</span><select id="selLang"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="hu">Magyar</option></select></label>
+      </div>
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c2.2 0 3.6 3 3.6 7.5V24l22 13v5.2l-22-6.6V48l6.4 4.6V57L32 54l-10 3v-4.4l6.4-4.6V35.6l-22 6.6V37l22-13V11.5C28.4 7 29.8 4 32 4z"/></svg>
+        <h1>Aripi Libere: <span>România</span></h1>
+      </div>
+      <p class="sub">Zbori deasupra României reale, din satelit, între aeroporturile și aerodromurile ei. Alege de unde pleci și unde vrei să aterizezi.</p>
+      <div class="stats">
+        <div><b class="num">42</b><span>aeroporturi</span></div>
+        <div><b class="num">20</b><span>avioane</span></div>
+        <div><b class="num" id="statMis">11</b><span>misiuni</span></div>
+        <div><b class="num">4</b><span>limbi</span></div>
+      </div>
+      <div class="route" id="heroRoute">
+        <span class="lbl">Zborul tău</span>
+        <div class="rtLine"><b class="num" id="rtFrom">LRBV</b><svg viewBox="0 0 40 8" aria-hidden="true"><path d="M0 4h34M30 0l6 4-6 4"/></svg><b class="num" id="rtTo">—</b></div>
+        <div id="rtAc"></div>
+        <div id="rtWx" class="muted"></div>
+      </div>
+      <div class="heroBtns">
+        <button class="btn" type="button" id="bLog">Carnet de zbor</button>
+        <label class="opt"><input type="checkbox" id="optCareer"> Mod carieră (avioanele se deblochează cu brevete)</label>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="zbor" class="on">Zbor liber</button>
+        <button type="button" role="tab" data-tab="misiuni">Misiuni</button>
+        <button type="button" role="tab" data-tab="lectii">Lecții</button>
+        <button type="button" role="tab" data-tab="setari">Setări</button>
+      </nav>
+
+      <div class="pane" data-pane="zbor">
+        <div class="sec">
+          <h3>Ruta</h3>
+          <div class="row2">
+            <label class="field"><span class="lbl">Plecare</span><select id="selAp"></select></label>
+            <label class="field"><span class="lbl">Pista</span><select id="selRw"></select></label>
+          </div>
+          <div id="apInfo"></div>
+          <label class="field"><span class="lbl">Destinație</span><select id="selDest"></select></label>
+        </div>
+        <div class="sec">
+          <h3>Avion</h3>
+          <label class="field"><select id="selAc" aria-label="Avion"></select></label>
+          <div id="acInfo"></div>
+        </div>
+        <details class="sec cond" id="condBox">
+          <summary><h3>Condiții</h3><span id="condSum" class="muted"></span></summary>
+          <div class="row3">
+            <label class="field"><span class="lbl">Vânt</span><select id="selWind">
+              <option value="calm">Calm</option><option value="5">5 kt</option><option value="10">10 kt</option><option value="15g">15 kt cu rafale</option><option value="25g">25 kt cu rafale</option>
+            </select></label>
+            <label class="field"><span class="lbl">Ora</span><select id="selTime"><option value="dimineata">Dimineață</option><option value="zi" selected>Ziua</option><option value="apus">Apus</option><option value="noapte">Noapte</option></select></label>
+            <label class="field"><span class="lbl">Anotimp</span><select id="selSeason"><option value="vara" selected>Vară</option><option value="toamna">Toamnă</option><option value="iarna">Iarnă</option></select></label>
+            <label class="field"><span class="lbl">Vreme</span><select id="selWx"><option value="senin">Senin</option><option value="cumulus" selected>Nori cumulus</option><option value="innorat">Înnorat</option><option value="ceata">Ceață</option><option value="ploaie">Ploaie</option></select></label>
+            <label class="field"><span class="lbl">Combustibil</span><select id="selFuel"><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="1">100%</option></select></label>
+            <label class="field"><span class="lbl" id="payLbl">Încărcătură</span><select id="selPay"><option value="0">Gol</option><option value="0.5" selected>Jumătate</option><option value="1">Plin</option></select></label>
+          </div>
+        </details>
+        <div class="starts">
+          <button type="button" data-start="runway"><b>Pe pistă</b><small>Flaps 10°, motor 100%, palonier dreapta. Rotire la 55 kt.</small></button>
+          <button type="button" data-start="final"><b>Pe finală</b><small>La 6 km, 65 kt, flaps 20°. Rotunjire lină la prag.</small></button>
+          <button type="button" data-start="tow" id="bTow" hidden><b>Remorcaj cu Wilga</b><small>Un Wilga te trage în aer, ca la aeroclub.</small></button>
+          <button type="button" data-start="air"><b>În aer</b><small>Croazieră la 3000 ft deasupra aeroportului, spre destinație.</small></button>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="misiuni" hidden>
+        <div class="misGrid" id="misGrid"></div>
+        <select id="selMis" hidden></select>
+        <div class="misDetail">
+          <div id="misInfo"></div>
+          <button type="button" id="bMis" hidden>Pornește misiunea</button>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="lectii" hidden>
+        <p class="muted" style="margin:0;font-size:13px;line-height:1.5">Lecții scurte, pas cu pas: îți spun ce tastă să apeși și așteaptă până reușești. Începe cu prima dacă n-ai mai zburat.</p>
+        <div class="lesGrid" id="lesGrid"></div>
+      </div>
+
+      <div class="pane" data-pane="setari" hidden>
+        <div class="sec">
+          <h3>Joc</h3>
+          <div class="row3"><div id="gfxSlot"></div></div>
+          <label class="opt"><input type="checkbox" id="optVoice" checked> Voce ATC</label>
+          <label class="opt"><input type="checkbox" id="optInv"> Inversează tangajul (↑ ridică botul)</label>
+        </div>
+        <div class="sec">
+          <h3>Taste</h3>
+          <div class="keys">
+            <span><kbd>↑</kbd> <kbd>↓</kbd> botul în jos / sus</span>
+            <span><kbd>←</kbd> <kbd>→</kbd> înclinare stânga / dreapta</span>
+            <span><kbd>W</kbd> <kbd>S</kbd> mai mult / mai puțin motor</span>
+            <span><kbd>A</kbd> <kbd>D</kbd> palonier (virare la sol)</span>
+            <span><kbd>Q</kbd> <kbd>E</kbd> trim bot sus / jos</span>
+            <span><kbd>F</kbd> <kbd>V</kbd> flaps · <kbd>G</kbd> tren (escamotabil)</span>
+            <span><kbd>X</kbd> spoilere / frâne aerodinamice</span>
+            <span><kbd>Z</kbd> revers (ține apăsat, la sol)</span>
+            <span><kbd>L</kbd> eliberează cablul troliului</span>
+            <span><kbd>Spațiu</kbd> frână · <kbd>B</kbd> frâna de parcare</span>
+            <span><kbd>Shift</kbd>+<kbd>A</kbd>/<kbd>D</kbd> la sol: volanul roții de bot (avioane mari) sau frână doar pe stânga/dreapta (avioane mici)</span>
+            <span><kbd>Y</kbd> manșă cu mouse-ul (ca în GeoFS)</span>
+            <span><kbd>T</kbd> timp accelerat ×1/×2/×4/×8</span>
+            <span><kbd>K</kbd> pilot automat · <kbd>J</kbd> automanetă · <kbd>N</kbd> APP (ILS)</span>
+            <span><kbd>,</kbd> <kbd>.</kbd> cap ales la pilotul automat −/+ 5°</span>
+            <span><kbd>M</kbd> harta mare · <kbd>U</kbd> reluarea zborului</span>
+            <span><kbd>I</kbd> dezghețare (avioane mari și militare)</span>
+            <span><kbd>Esc</kbd> meniul de pauză</span>
+          </div>
+        </div>
+        <details id="joyBox" class="sec">
+          <summary>Joystick / manșă</summary>
+          <div id="joyBody"></div>
+        </details>
+        <details id="tokBox" class="sec">
+          <summary>Relief 3D: <span id="terrState"></span></summary>
+          <p>Fără cheie, România e plată (doar harta din satelit). Cu o cheie gratuită Cesium ion apar munții reali, o hartă mai clară și clădirile din orașe. Fă-ți cont pe <a href="https://ion.cesium.com/signup" target="_blank" rel="noopener">ion.cesium.com</a>, copiază cheia din pagina „Access Tokens” și lipește-o aici.</p>
+          <div class="tokRow"><input type="text" id="tokIn" placeholder="eyJhbGciOi…" autocomplete="off" spellcheck="false"><button class="btn" type="button" id="tokSave">Salvează</button></div>
+        </details>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="logModal" hidden>
+  <div class="card">
+    <h1 style="font-size:26px">Carnet de zbor</h1>
+    <div id="logBody"></div>
+    <div class="lnk"><button class="btn" type="button" id="logClose">Închide</button><button class="btn" type="button" id="logReset">Șterge carnetul</button></div>
+  </div>
+</div>
+
+<script src="js/i18n.js?v=25"></script>
+<script src="js/profiles.js?v=24"></script>
+<script src="config.js?v=24"></script>
+<script src="airports-ro.js?v=24"></script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.120.0/Build/Cesium/Cesium.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+<script src="js/aircraft.js?v=24"></script>
+<script src="js/extras.js?v=24"></script>
+<script src="js/extras2.js?v=24"></script>
+<script src="js/extras3.js?v=24"></script>
+<script src="js/tutorial.js?v=25"></script>
+<script src="js/game.js?v=26"></script>
+</body>
+</html>

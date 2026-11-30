@@ -1,0 +1,15 @@
+# Cheia Cesium personală: nu se pune pe GitHub (vezi config.example.js)
+config.js
+
+# Arhiva pentru itch.io se reface din fișierele jocului
+itch/*.zip
+
+# Fișiere de sistem și de editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
+__pycache__/
+*.log

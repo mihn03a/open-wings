@@ -9,7 +9,7 @@
 | `banner-960x540.png` | Imagine mare, opțională, pentru partea de sus a paginii. |
 | `screenshots/*.jpg` | Capturi din joc (1600×900). |
 
-Dacă schimbi ceva în joc, refă arhiva `.zip` cu fișierele noi: `index.html`, `config.js`, `airports-ro.js` și tot folderul `js/`.
+Dacă schimbi ceva în joc, refă arhiva cu `python itch/fa-arhiva.py` (din folderul jocului).
 
 ## Pași pe itch.io
 

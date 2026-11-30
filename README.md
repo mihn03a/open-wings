@@ -10,6 +10,8 @@
 - career mode, air traffic control (ATC) with voice, weather and seasons;
 - 4 languages: English, Romanian, German, Hungarian.
 
+**▶ Play online:** https://mihn03a.github.io/open-wings/
+
 **Run it locally:** clone the repository, then run `python -m http.server 8080` in the folder and open http://localhost:8080 (on Windows you can double-click `porneste.bat`).
 
 **3D terrain:** get a free Cesium ion token at https://ion.cesium.com, then either paste it in the game menu (Settings → 3D terrain) or copy `config.example.js` to `config.js` and put the token there. Without a token, Romania is flat.

@@ -42,10 +42,11 @@ Dacă schimbi ceva în joc, refă arhiva cu `python itch/fa-arhiva.py` (din fold
 
 ## Foarte important: cheia Cesium
 
-Arhiva folosește cheia publică din `config.public.js` (nu cheia ta privată din `config.js`). Verifică în contul Cesium că acea cheie, „Open Wings public”, are la Allowed URLs:
+Arhiva folosește cheia publică din `config.public.js`, nu cheia ta privată din `config.js`. Verifică în contul Cesium că acea cheie are adresele potrivite:
 
-1. Intră pe https://ion.cesium.com → **Access Tokens** → cheia ta.
-2. La **Allowed URLs**, adaugă:
+1. Intră pe https://ion.cesium.com → **Access Tokens** → cheia **„Open Wings public”**.
+2. La **Allowed URLs** trebuie să fie:
+   - `https://mihn03a.github.io` (GitHub Pages)
    - `https://*.itch.zone` (acolo rulează jocurile HTML de pe itch.io)
    - `https://*.hwcdn.net`
    - `http://localhost:8080` (ca să meargă și la tine pe calculator)

@@ -418,7 +418,7 @@ function start() {
 function setupSelect() {
   const sel = document.getElementById('selLang'); if (!sel) return;
   sel.value = lang;
-  sel.addEventListener('change', () => { try { localStorage.setItem('geo-ro-lang', sel.value); } catch (e) {} location.reload(); });
+  sel.addEventListener('change', () => { try { localStorage.setItem('geo-ro-lang', sel.value); } catch (e) {} (window.introSkipNext && introSkipNext(), location.reload()); });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { setupSelect(); start(); }); else { setupSelect(); start(); }
 const WEST = { ro: 'V', en: 'W', de: 'W', hu: 'Ny' }[lang];

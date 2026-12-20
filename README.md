@@ -198,6 +198,7 @@ Apasă pe numele pilotului din ecranul de start, de exemplu „Pilot · Elev pil
 ## Fișiere
 
 - `index.html` — pagina și interfața
+- `js/intro.js` — introducerea CGS Studios, la deschiderea jocului
 - `js/i18n.js` — traducerile (engleză, germană, maghiară)
 - `js/profiles.js` — piloții (conturi locale) și copiile de siguranță
 - `js/tutorial.js` — lecțiile, instrucțiunile înainte de zbor și „Zbor rapid”

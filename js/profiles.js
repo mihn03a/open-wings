@@ -38,7 +38,7 @@ function switchTo(id) {
   KEYS.forEach(k => ls.set(k, d[k] ?? null));
   ls.set(DATA(id), null);
   P.active = id; save();
-  location.reload();
+  (window.introSkipNext && introSkipNext(), location.reload());
 }
 function createPilot(name, data) {
   const id = newId();
@@ -55,7 +55,7 @@ function cleanName(n) {
 function deletePilot(id) {
   if (P.list.length < 2) return;
   P.list = P.list.filter(p => p.id !== id); ls.set(DATA(id), null);
-  if (id === P.active) { P.active = P.list[0].id; const d = ls.json(DATA(P.active), {}); KEYS.forEach(k => ls.set(k, d[k] ?? null)); ls.set(DATA(P.active), null); save(); location.reload(); return; }
+  if (id === P.active) { P.active = P.list[0].id; const d = ls.json(DATA(P.active), {}); KEYS.forEach(k => ls.set(k, d[k] ?? null)); ls.set(DATA(P.active), null); save(); (window.introSkipNext && introSkipNext(), location.reload()); return; }
   save(); render();
 }
 

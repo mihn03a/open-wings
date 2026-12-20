@@ -1307,7 +1307,7 @@ $('bYoke').addEventListener('click', () => setYoke(!mouseYoke));
 $('bSnd').addEventListener('click', () => { initAudio(); toggleSound(); });
 $('bMenu').addEventListener('click', openMenu);
 $('tokIn').value = token;
-$('tokSave').addEventListener('click', () => { try { localStorage.setItem('geo-ro-token', $('tokIn').value.trim()); } catch (e) {} location.reload(); });
+$('tokSave').addEventListener('click', () => { try { localStorage.setItem('geo-ro-token', $('tokIn').value.trim()); } catch (e) {} (window.introSkipNext && introSkipNext(), location.reload()); });
 if (!HAS_TERRAIN) $('tokBox').open = true;
 setYoke(mouseYoke);
 
